@@ -1,1 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANXT AI - Advanced Prediction System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #0f0f1e 0%, #1a1a2e 100%);
+            color: #ffffff;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 500px;
+            background: rgba(30, 30, 50, 0.7);
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .header {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+        
+        .logo {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #4a00e0, #8e2de2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            box-shadow: 0 0 20px rgba(142, 45, 226, 0.5);
+            animation: logoRotate 3s linear infinite;
+        }
+        
+        @keyframes logoRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .logo i {
+            font-size: 24px;
+            color: white;
+        }
+        
+        .title-container {
+            text-align: left;
+        }
+        
+        .title {
+            font-size: 24px;
+            font-weight: bold;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .title span {
+            display: inline-block;
+            background: linear-gradient(90deg, #4a00e0, #8e2de2, #ff00ff, #4a00e0);
+            background-size: 300% 100%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: 
+                titleAnimation 3s ease-in-out infinite,
+                letterFloat 2s ease-in-out infinite,
+                letterScale 1.5s ease-in-out infinite;
+        }
+        
+        @keyframes titleAnimation {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        @keyframes letterFloat {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-8px); }
+        }
+        
+        @keyframes letterScale {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+        
+        .title span:nth-child(1) { 
+            animation-delay: 0s, 0s, 0s;
+            transform-origin: center;
+        }
+        .title span:nth-child(2) { 
+            animation-delay: 0.2s, 0.1s, 0.1s;
+            transform-origin: center;
+        }
+        .title span:nth-child(3) { 
+            animation-delay: 0.4s, 0.2s, 0.2s;
+            transform-origin: center;
+        }
+        .title span:nth-child(4) { 
+            animation-delay: 0.6s, 0.3s, 0.3s;
+            transform-origin: center;
+        }
+        .title span:nth-child(5) { 
+            animation-delay: 0.8s, 0.4s, 0.4s;
+            transform-origin: center;
+        }
+        .title span:nth-child(6) { 
+            animation-delay: 1s, 0.5s, 0.5s;
+            transform-origin: center;
+        }
+        .title span:nth-child(7) { 
+            animation-delay: 1.2s, 0.6s, 0.6s;
+            transform-origin: center;
+        }
+        
+        .title::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            background: linear-gradient(45deg, transparent, rgba(142, 45, 226, 0.3), transparent);
+            animation: borderGlow 3s ease-in-out infinite;
+            z-index: -1;
+            border-radius: 10px;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { 
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            50% { 
+                opacity: 1;
+                transform: scale(1.05);
+            }
+        }
+        
+        .module {
+            background: rgba(40, 40, 60, 0.5);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            text-align: center;
+        }
+        
+        .module::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, #4a00e0, #8e2de2);
+        }
+        
+        .module-title {
+            font-size: 16px;
+            color: #a0a0b0;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .period-id {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-align: center;
+        }
+        
+        .countdown-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 15px 0;
+        }
+        
+        .countdown {
+            font-size: 20px;
+            font-weight: bold;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            font-family: monospace;
+        }
+        
+        .next-prediction {
+            text-align: center;
+            color: #a0a0b0;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+        
+        .prediction-result {
+            font-size: 28px;
+            font-weight: bold;
+            text-align: center;
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(142, 45, 226, 0.2);
+            border-radius: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .confidence {
+            text-align: center;
+            font-size: 18px;
+            margin-bottom: 10px;
+        }
+        
+        .confidence-value {
+            color: #8e2de2;
+            font-weight: bold;
+        }
+        
+        .update-note {
+            text-align: center;
+            font-size: 12px;
+            color: #707080;
+            margin-top: 15px;
+        }
+        
+        .glow {
+            animation: glow 2s infinite alternate;
+        }
+        
+        @keyframes glow {
+            from {
+                box-shadow: 0 0 10px rgba(142, 45, 226, 0.5);
+            }
+            to {
+                box-shadow: 0 0 20px rgba(142, 45, 226, 0.8), 0 0 30px rgba(142, 45, 226, 0.4);
+            }
+        }
+        
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: rgba(142, 45, 226, 0.5);
+            border-radius: 50%;
+            animation: float 15s infinite linear;
+        }
+        
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(100px);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    
+    <div class="container">
+        <div class="header">
+            <div class="logo glow">
+                <i class="fas fa-robot"></i>
+            </div>
+            <div class="title-container">
+                <div class="title">
+                    <span>A</span><span>N</span><span>X</span><span>T</span><span> </span><span>A</span><span>I</span>
+                </div>
+            </div>
+        </div>
+        
+        <div class="module">
+            <div class="module-title">Current Period</div>
+            <div class="period-id" id="periodId">Loading...</div>
+            <div class="countdown-container">
+                <div class="countdown">
+                    <span id="countdown">--:--</span>
+                </div>
+            </div>
+            <div class="next-prediction">Next prediction in</div>
+        </div>
+        
+        <div class="module">
+            <div class="module-title">AI Prediction</div>
+            <div class="prediction-result" id="predictionResult">Small</div>
+            <div class="confidence">
+                Confidence: <span class="confidence-value" id="confidenceValue">72%</span>
+            </div>
+            <div class="update-note">Prediction updates every minute</div>
+        </div>
+    </div>
 
+    <script>
+        // Create particle effect
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            const particleCount = 50;
+            
+            for (let i = 0; i < particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.classList.add('particle');
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 15 + 's';
+                particle.style.animationDuration = (15 + Math.random() * 10) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // NEW TIMER LOGIC BASED ON YOUR JAVA CODE
+        let lastTotalMinutes = -1;
+
+        function updateTimerAndPeriod() {
+            const now = new Date();
+
+            // Get current UTC time components
+            const seconds = now.getUTCSeconds();
+            const minutes = now.getUTCMinutes();
+            const hours = now.getUTCHours();
+
+            // Calculate remaining seconds in the current minute
+            const remainingSeconds = 60 - seconds;
+            const totalMinutes = hours * 60 + minutes;
+
+            // --- Update Period ID (like textview2) ---
+            const dateStr = now.toISOString().slice(0, 10).replace(/-/g, '');
+            const periodId = dateStr + "1000" + (10001 + totalMinutes);
+            document.getElementById('periodId').textContent = periodId;
+
+            // --- Update Countdown Timer (like textview3) ---
+            // Format: "   x x  :  x x" where minutes are always 00
+            const minStr = "00";
+            const secStr = remainingSeconds.toString().padStart(2, '0');
+
+            const formattedMin = minStr.split('').join(' ');
+            const formattedSec = secStr.split('').join(' ');
+
+            // Match the Java format with leading spaces
+            const formattedTime = `   ${formattedMin}  :  ${formattedSec}  `;
+            document.getElementById('countdown').textContent = formattedTime;
+
+            // --- Update Prediction if minute has changed ---
+            if (totalMinutes !== lastTotalMinutes) {
+                lastTotalMinutes = totalMinutes;
+                updatePrediction();
+            }
+        }
+        
+        // Update prediction result
+        function updatePrediction() {
+            const predictions = ['Small', 'Big'];
+            const randomPrediction = predictions[Math.floor(Math.random() * predictions.length)];
+            const randomConfidence = Math.floor(Math.random() * 30) + 70; // Random confidence 70-99%
+            
+            document.getElementById('predictionResult').textContent = randomPrediction;
+            document.getElementById('confidenceValue').textContent = `${randomConfidence}%`;
+            
+            // Add animation effect
+            const predictionModule = document.querySelectorAll('.module')[1];
+            predictionModule.style.animation = 'pulse 0.5s';
+            setTimeout(() => {
+                predictionModule.style.animation = '';
+            }, 500);
+        }
+        
+        // Add pulse animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes pulse {
+                0% { transform: scale(1); }
+                50% { transform: scale(1.02); }
+                100% { transform: scale(1); }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Initialize
+        createParticles();
+        
+        // Start the new timer immediately and then every second
+        updateTimerAndPeriod(); 
+        setInterval(updateTimerAndPeriod, 1000);
+    </script>
+</body>
+  </html>
